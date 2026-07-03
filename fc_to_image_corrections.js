@@ -5,17 +5,17 @@ var total_files = 1;
 
 var year = '2022';
 
-// var acz = 'Eastern Plateau & Hills Region';
+// var acz = 'Eastern Plateau &amp; Hills Region';
 // var acz = 'Middle Gangetic Plain Region';
 // var acz = 'Lower Gangetic Plain Region';
 // var acz = 'Western Himalayan Region';
 // var acz = 'Eastern Himalayan Region';
 // var acz = 'Upper Gangetic Plain Region';
 // var acz = 'Trans Gangetic Plain Region';
-// var acz = 'Central Plateau & Hills Region';
+// var acz = 'Central Plateau &amp; Hills Region';
 // var acz = 'Western Plateau and Hills Region';
 // var acz = 'Southern Plateau and Hills Region';
-var acz = 'East Coast Plains & Hills Region';
+var acz = 'East Coast Plains &amp; Hills Region';
 
 var res_list = [];
 for (var i=0; i<total_files; i++) {
@@ -23,11 +23,11 @@ for (var i=0; i<total_files; i++) {
 }
 
 var agroclimaticZoneAcronymDict = {
-  'Eastern Plateau & Hills Region': 'EPAHR',
+  'Eastern Plateau &amp; Hills Region': 'EPAHR',
   'Southern Plateau and Hills Region': 'SPAHR',
-  'East Coast Plains & Hills Region': 'ECPHR',
+  'East Coast Plains &amp; Hills Region': 'ECPHR',
   'Western Plateau and Hills Region': 'WPAHR',
-  'Central Plateau & Hills Region': 'CPAHR',
+  'Central Plateau &amp; Hills Region': 'CPAHR',
   'Lower Gangetic Plain Region': 'LGPR',
   'Middle Gangetic Plain Region': 'MGPR',
   'Upper Gangetic Plain Region': 'UGPR',
@@ -38,8 +38,11 @@ var agroclimaticZoneAcronymDict = {
 
 var acronym = agroclimaticZoneAcronymDict[acz];
 
-var india_boundary = ee.FeatureCollection("projects/ee-mtpictd/assets/harsh/Agroclimatic_regions");
-var aoi = india_boundary.filter(ee.Filter.eq('regionname', acz)).geometry();
+// var india_boundary = ee.FeatureCollection("projects/ee-mtpictd/assets/harsh/Agroclimatic_regions");
+// var aoi = india_boundary.filter(ee.Filter.eq('regionname', acz)).geometry();
+var acz_boundary = ee.FeatureCollection("projects/ext-datasets/assets/datasets/Agro_Climatic_Zones").filter(ee.Filter.eq("regionname", acz));
+var india_district_boundary = ee.FeatureCollection("projects/ee-indiasat/assets/india_district_boundaries");
+var aoi = india_district_boundary.filterBounds(acz_boundary.geometry()).union().geometry();
 
 // correction ccd
 for (var k=0; k<res_list.length; k++) {
